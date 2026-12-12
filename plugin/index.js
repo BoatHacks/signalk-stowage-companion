@@ -1,5 +1,6 @@
 const { checkStowageMgmtAvailable, resolveMgmtBaseUrl } = require('./mgmtClient')
 const { jsonBodyParser } = require('./jsonBody')
+const { withRouteAccess } = require('./routeAccess')
 const registerStatusRoutes = require('./routes/status')
 const registerIdentifyRoutes = require('./routes/identify')
 const registerVendorRoutes = require('./routes/vendor')
@@ -69,7 +70,8 @@ module.exports = function (app) {
   }
 
   // The server mounts this router under /plugins/signalk-stowage-companion
-  plugin.registerWithRouter = function (router) {
+  plugin.registerWithRouter = function (serverRouter) {
+    const router = withRouteAccess(serverRouter)
     router.use(jsonBodyParser())
 
     registerStatusRoutes(router, () => dependencyStatus, refreshDependencyStatus)
