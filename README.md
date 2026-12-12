@@ -66,9 +66,11 @@ With security enabled you have to be logged in, since the webapp calls
 signalk-stowage-mgmt with your browser session; the webapp shows a note when
 it detects this. signalk-stowage-mgmt 1.4.1 or later on Signal K server
 2.31.0 or later accepts these calls from a Read/Write user; older versions
-require an admin login. This plugin's own routes (`/status`,
-`/identify/*`, `/wasm/*`) don't call `router.access()`, so they still
-require an admin login.
+require an admin login. On Signal K server 2.31.0 or later this plugin's
+own routes need Read Only for `GET /status` and the `.wasm` file, and
+Read/Write for `POST /status/refresh` and the `/identify/*` routes; on older
+servers they need an admin login. The levels are defined in
+`plugin/routeAccess.js`.
 
 On startup the plugin checks that signalk-stowage-mgmt is reachable at
 `127.0.0.1` on the server's own port, over http or https per its SSL
