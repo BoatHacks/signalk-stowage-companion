@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Read Only and Read/Write users can use the plugin's routes on Signal K
+  server 2.31.0 or later (`plugin/routeAccess.js`): `GET /status` and
+  `GET /wasm/zxing_reader.wasm` need Read Only; `POST /status/refresh` and
+  the `/identify/*` routes need Read/Write. Previously every route was
+  admin-only.
+
 - Plugin skeleton: `plugin.start`/`stop` lifecycle, config schema
   (UPCItemDB API key, SerpApi API key, `signalk-stowage-mgmt` base URL
   override), and a startup reachability check against
